@@ -9,7 +9,7 @@ Flow:
 
 ## Setup
 
-The wallet linked to your Dupe API account needs enough USDC for the item and a small amount of SOL for the network fee. You must also use the Solana wallet tied to your Dupe account.
+The wallet linked to your Dupe API account needs enough USDC for the item and a small amount of SOL for the network fee. Dupe resolves this wallet from your API key, while the example uses its private key locally to sign the returned transaction.
 
 You can either use a Dupe Embedded Wallet or a regular Solana Wallet private key. If your account is using a Dupe Embedded Wallet, you can export the private key from the Dupe wallet interface:
 
@@ -23,7 +23,6 @@ cp .env.example .env
 Fill in `.env`:
 
 ```env
-WALLET_ADDRESS=your_solana_wallet_address
 WALLET_PRIVATE_KEY=your_solana_wallet_private_key
 DUPE_API_KEY=your_dupe_api_key
 SOLANA_RPC_URL=your_solana_rpc_url

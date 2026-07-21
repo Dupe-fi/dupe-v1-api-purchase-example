@@ -4,7 +4,6 @@ import {
   createKeyPairFromPrivateKeyBytes,
   createSolanaRpc,
   createSolanaRpcSubscriptions,
-  getAddressFromPublicKey,
   getBase58Encoder,
   getBase64Encoder,
   getSignatureFromTransaction,
@@ -93,19 +92,13 @@ function websocketUrl(rpcUrl: string): string {
 }
 
 async function purchase() {
-  const walletAddress = env("WALLET_ADDRESS");
   const wallet = await loadWallet(env("WALLET_PRIVATE_KEY"));
   const rpcUrl = env("SOLANA_RPC_URL");
   const deliveryTradeUrl = process.env.DELIVERY_TRADE_URL?.trim();
 
-  if ((await getAddressFromPublicKey(wallet.publicKey)) !== walletAddress) {
-    throw new Error("WALLET_ADDRESS does not match WALLET_PRIVATE_KEY");
-  }
-
   console.log("Initiating purchase...");
   // We request to purchase the listing and Dupe builds the USDC transaction and binds it to a short-lived reference.
   const initiated = await post<InitiateData>("/buy/initiate", {
-    wallet: walletAddress,
     items: [{ id: env("DUPE_LISTING_ID_TO_PURCHASE") }],
     ...(deliveryTradeUrl ? { delivery_trade_url: deliveryTradeUrl } : {}),
   });
